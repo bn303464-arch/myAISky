@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>myAISky · AI Weather &amp; Agent Monitoring Dashboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>myAI<span>Sky</span></h1>
+      <p class="subtitle">AI Weather &amp; Agent Monitoring Dashboard</p>
+    </div>
+    <div class="badge" id="badge" role="status"><i></i><span id="badgeText">24/7 Sandbox Active</span></div>
+  </header>
+
+  <p class="notice" id="notice" hidden>Korea Meteorological Administration (KMA) 데이터를 받지 못해 <b>샘플 데이터</b>를 표시 중입니다. 실제 날씨가 아닙니다.</p>
+
+  <section class="now" id="now" data-sky="unknown" aria-label="현재 날씨">
+    <div class="now-icon" id="icon" aria-hidden="true">🌡️</div>
+    <div class="now-temp"><span id="temp">–</span><small>°C</small></div>
+    <div class="now-info">
+      <div class="now-condition" id="condition">불러오는 중</div>
+      <p class="now-place" id="place"></p>
+      <div class="chips">
+        <span class="chip" id="sourceChip" hidden></span>
+        <span class="chip" id="dbChip" hidden></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="현재 날씨 상세">
+    <div class="card stat"><div class="label">습도</div><div class="value"><span id="humidity">–</span><small>%</small></div></div>
+    <div class="card stat"><div class="label">풍속</div><div class="value"><span id="wind">–</span><small>m/s</small></div></div>
+    <div class="card stat"><div class="label">1시간 강수량</div><div class="value"><span id="rain">–</span><small>mm</small></div></div>
+  </section>
+
+  <main class="main">
+    <section class="card weather">
+      <h2>실시간 기상 데이터 분석</h2>
+      <p class="meta" id="meta">데이터를 불러오는 중…</p>
+      <p class="analysis" id="analysis">분석 대기 중</p>
+      <h3>온도 트렌드 (최근 12시간, °C)</h3>
+      <p class="meta" id="trendMeta"></p>
+      <div class="chart" id="chart"></div>
+      <details>
+        <summary>표로 보기</summary>
+        <table><thead><tr><th>시각</th><th>기온 (°C)</th></tr></thead><tbody id="trendRows"></tbody></table>
+      </details>
+    </section>
+
+    <aside class="logs">
+      <h2>AI 에이전트 실시간 로그</h2>
+      <p class="meta">3초마다 갱신 · 최근 100건</p>
+      <div class="log-body"><ul id="logList" aria-live="polite"></ul></div>
+    </aside>
+  </main>
+
+  <section class="card control">
+    <div class="control-row">
+      <div>
+        <h2>Manual Control Panel</h2>
+        <p class="meta">데이터를 즉시 동기화하거나 현재 상태 리포트를 생성합니다.</p>
+      </div>
+      <div class="buttons">
+        <button id="syncBtn" type="button">데이터 동기화</button>
+        <button id="reportBtn" type="button" class="secondary">리포트 생성</button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="reportBox" hidden>
+      <pre id="reportText"></pre>
+      <button id="downloadBtn" type="button" class="secondary">TXT 다운로드</button>
+    </div>
+  </section>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

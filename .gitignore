@@ -3,9 +3,16 @@
 __pycache__/
 *.pyc
 
-# 비밀 값 (API 키 등)
+# 비밀 값 (API 키 등). 예시 파일은 커밋한다
 .env
 .env.*
+!.env.example
 
 # 로그
 *.log
+
+# SQLite DB
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
