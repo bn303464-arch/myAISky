@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# 비밀 값 (API 키 등)
+.env
+.env.*
+
+# 로그
+*.log
